@@ -34,10 +34,11 @@ MSc Computing (AI and NLP) graduate in Dublin who tests whether AI output can be
 - **Result:** MuRIL retrieval with an LLM scored 4.45/5 (Tamil) and 4.48/5 (Malayalam), against 2.40 and 2.31 for the baseline, in a small human evaluation.
 - **Impact:** showed that overlap scores alone would have favoured the summaries readers liked least.
 
-**theneed.ai** (work in progress)
+**theneed.ai** (working prototype, [live demo](https://theneedai.lovable.app))
 - **Why:** to check whether AI answers can be trusted.
-- **What I am doing:** testing free models with live web search and a judge model.
-- **Result so far:** a working prototype, with evaluation still to come.
+- **What it does:** three Claude models answer from the same live search results, a claim is kept only if its quote appears in the cited source, and a separate judge call picks the strongest answer.
+- **How I built it:** with Lovable and AI coding tools.
+- **Still to do:** compare its judgements with human ratings.
 
 **Flight delay prediction** (team of four)
 - **Why:** to see whether delays can be predicted before departure.
