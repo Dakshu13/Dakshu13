@@ -13,11 +13,7 @@
 
 ### 🎮 Character profile
 
-I am an MSc Computing (AI and NLP) graduate based in Dublin. I build data pipelines, and I care about whether an AI system is actually good, not just whether one score looks high. My dissertation covered Tamil and Malayalam, two languages with very few evaluation resources.
-
-### 🚨 Plot twist from my dissertation
-
-> The simple baseline scored **0.745** on ROUGE L but came **last** with native speaker readers (2.31 to 2.40 out of 5). MuRIL retrieval with GLM scored lowest on overlap but **highest** with readers (4.45 to 4.48). One number can mislead, so I measure in two ways.
+MSc Computing (AI and NLP) graduate in Dublin who tests whether AI output can be trusted and prepares the data behind it. I am looking for data analyst, data scientist and associate AI roles.
 
 ---
 
@@ -30,23 +26,59 @@ I am an MSc Computing (AI and NLP) graduate based in Dublin. I build data pipeli
 
 ---
 
+### 📂 Case files
+
+**Tamil and Malayalam review summarisation** (MSc dissertation for Shopware, team project)
+- **Why:** one star rating hides what shoppers think of quality or delivery, especially for Tamil and Malayalam readers.
+- **My part:** built the pipeline from scratch, cleaning and grouping 7,340 reviews by product and seven aspects. Teammates ran the human checks.
+- **Result:** MuRIL retrieval with an LLM scored 4.45/5 (Tamil) and 4.48/5 (Malayalam), against 2.40 and 2.31 for the baseline, in a small human evaluation.
+- **Impact:** showed that overlap scores alone would have favoured the summaries readers liked least.
+
+**theneed.ai** (work in progress)
+- **Why:** to check whether AI answers can be trusted.
+- **What I am doing:** testing free models with live web search and a judge model.
+- **Result so far:** a working prototype, with evaluation still to come.
+
+**Flight delay prediction** (team of four)
+- **Why:** to see whether delays can be predicted before departure.
+- **What we did:** compared three models on 1.6M+ flight records, using SMOTE for class imbalance.
+- **Result:** XGBoost ranked best at ROC AUC 0.640, a modest signal without weather data.
+
+**AI adoption dashboard** (Power BI, sample data)
+- **What I did:** compared AI adoption and investment across countries, regions and sectors.
+
+---
+
+### 💼 Experience
+
+**Analyst, Digitisation and Data Pre-Processing, IMSCAN, Dublin** (Oct 2025 to present; part-time Healthcare Data Analyst until Sep 2026)
+- Built Python and SQL checks on scanner data, cutting inconsistencies by 30%.
+- Wrote SQL views with window functions and built Power BI dashboards to monitor scanner performance.
+- Analysed hospital incident data, traced root causes with clinical staff and delivered fixes within a 48-hour SLA.
+- Authored GDPR-compliant documentation that the team adopted as its standard.
+
+**AI Growth Fellow Intern, KRISS.AI, remote** (May to Aug 2025)
+- Tested healthcare chatbot flows for accuracy and safety, and built SQL tables logging chats and response times.
+
+**Product Evangelist, Mitsogo Technologies (Hexnode UEM), Chennai** (Jul 2023 to Feb 2024)
+- Automated tasks across 500+ devices with PowerShell and Bash, cutting setup time by 82%.
+
+---
+
+### 🎓 Education and certification
+
+- **MSc Computing (AI and NLP), 2:1**, Dublin City University, 2025 to 2026, Academic Excellence Scholarship
+- **B.Tech Information and Communication Technology**, SASTRA University, 2019 to 2023
+- **Microsoft Certified: Azure Fundamentals (AZ-900)**
+
+---
+
 ### 🧰 Inventory
 
-<div align="center">
-
-![Python](https://img.shields.io/badge/Python-1b0b3a?style=flat-square&logo=python&logoColor=7df9ff)
-![Pandas](https://img.shields.io/badge/Pandas-1b0b3a?style=flat-square&logo=pandas&logoColor=7df9ff)
-![NumPy](https://img.shields.io/badge/NumPy-1b0b3a?style=flat-square&logo=numpy&logoColor=7df9ff)
-![Scikit learn](https://img.shields.io/badge/Scikit%20learn-1b0b3a?style=flat-square&logo=scikitlearn&logoColor=7df9ff)
-![SQL](https://img.shields.io/badge/SQL-1b0b3a?style=flat-square&logoColor=7df9ff)
-![Power BI](https://img.shields.io/badge/Power%20BI-1b0b3a?style=flat-square&logo=powerbi&logoColor=7df9ff)
-![Git](https://img.shields.io/badge/Git-1b0b3a?style=flat-square&logo=git&logoColor=7df9ff)
-![Docker](https://img.shields.io/badge/Docker-1b0b3a?style=flat-square&logo=docker&logoColor=7df9ff)
-![Azure](https://img.shields.io/badge/Azure-1b0b3a?style=flat-square&logo=microsoftazure&logoColor=7df9ff)
-![PowerShell](https://img.shields.io/badge/PowerShell-1b0b3a?style=flat-square&logo=powershell&logoColor=7df9ff)
-![Bash](https://img.shields.io/badge/Bash-1b0b3a?style=flat-square&logo=gnubash&logoColor=7df9ff)
-
-</div>
+- **Data analysis:** SQL (joins, CTEs, window functions, data validation), Python (Pandas, NumPy, Matplotlib, Seaborn), Excel, statistical testing
+- **Reporting:** Power BI (dashboards, table relationships, developing DAX), PowerPoint
+- **AI and machine learning:** scikit-learn, NLP, LLM evaluation, RAG, prompt engineering
+- **Cloud and collaboration:** Azure Databricks, Microsoft 365, SharePoint, Git, PowerShell, Bash
 
 ---
 
