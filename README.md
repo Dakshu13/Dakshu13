@@ -45,7 +45,21 @@ MSc Computing (AI and NLP) graduate in Dublin who tests whether AI output can be
 - **Result:** XGBoost ranked best at ROC AUC 0.640, a modest signal without weather data.
 
 **AI adoption dashboard** (Power BI, sample data)
+- **Why:** to practise turning business questions about AI adoption into Power BI visuals.
 - **What I did:** compared AI adoption and investment across countries, regions and sectors.
+
+---
+
+### 🧭 More projects
+
+| Project | Why I built it |
+|---|---|
+| [World Cup 2026 ranking](https://github.com/Dakshu13/World-Cup-2026-Predictor) | I wanted to apply Python and SQL to a tournament I was curious about. |
+| [Diabetes prediction](https://github.com/Dakshu13/Diabetes-Prediction-using-Machine-Learning-Techniques) | To compare classifiers fairly on a well-known health dataset. |
+| [Cardiovascular prediction](https://github.com/Dakshu13/Cardiovascular-Disease-Prediction-Using-Machine-Learning) | To see how different models predict heart disease from patient measurements. |
+| [Spotify clustering](https://github.com/Dakshu13/Spotify-Genre-Segmentation-Mood-Based-Song-Recommendation-Chatbot) | To find out whether audio features alone can group songs by genre. |
+| [AI writing agent](https://github.com/Dakshu13/AI-Research-and-Article-Writing-Agent) | To learn how several AI agents can share one task. |
+| [Entity linking](https://github.com/Dakshu13/Wikidata_bootstrap_entity_linking) | To learn how names in text are matched to Wikidata, during a Quantexa lab at DCU. |
 
 ---
 
