@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vault City: Moorthy's project quest</title>
+<meta name="claude:search" content="A short side-scrolling platform game. The player runs and jumps as a robot, collects four access keys in a futuristic tech city, changes form and reads about a data and AI project at each one. It works with a keyboard or touch buttons.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05100f;color:#fff;font-family:ui-monospace,Consolas,monospace;text-align:center}
+#wrap{max-width:900px;margin:0 auto;padding:12px}h1{margin:6px 0;font-size:clamp(22px,5vw,34px);letter-spacing:2px}
+p{margin:6px 0;color:#a9d9cf}canvas{width:100%;border-radius:14px;border:3px solid #d9a93c;background:#071a18;touch-action:none;display:block}
+button,a.btn{background:#d9a93c;color:#05100f;border:0;border-radius:10px;padding:12px 18px;font:700 16px system-ui;cursor:pointer;text-decoration:none;display:inline-block;margin:4px}
+#pad{display:flex;justify-content:space-between;user-select:none;-webkit-user-select:none}#pad button{min-width:74px;touch-action:none}
+#card{position:fixed;inset:0;background:#020807ee;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#box{background:#0a211e;border:3px solid;border-radius:16px;padding:20px;max-width:460px;margin:auto;text-align:left}
+#box h2{margin:0 0 8px}#box a{color:#7df9ff}
+</style></head><body><div id="wrap">
+<h1>VAULT CITY</h1>
+<p>Moorthy's project quest. Collect four access keys to unlock his work.</p>
+<canvas id="c" width="900" height="420" aria-label="Game area"></canvas>
+<div id="pad"><span><button id="l">◀</button><button id="r">▶</button></span><button id="j">JUMP</button></div>
+<p>Keyboard: arrow keys to move, space or up to jump.</p>
+<button id="skip">Skip the game, show all projects</button>
+</div>
+<div id="card" role="dialog" aria-modal="true"><div id="box"></div></div>
+<script>
+const G='https://github.com/Dakshu13';
+const cores=[
+{x:620,y:250,col:'#ff4f8b',form:'LANGUAGE MODULE',name:'Tamil and Malayalam review summaries',why:'A single star rating hides what shoppers think.',did:'MSc dissertation, team project. I built the pipeline and grouped 7,340 reviews by product and aspect.',res:'Best pipeline rated 4.45/5 (Tamil) and 4.48/5 (Malayalam) in a small human evaluation.',url:G+'/Feature-Specific-Review-Summarisation-and-Multilingual-Translation-for-E-Commerce-Amazon-Product-Rev'},
+{x:1400,y:180,col:'#35e6ff',form:'FLIGHT MODULE (double jump)',name:'Flight delay prediction',why:'Can a delay be predicted before the plane leaves the gate?',did:'Team of four: compared three models on 1.6M+ flight records.',res:'XGBoost ranked best, ROC AUC 0.640.',url:G+'/Delay-Flight-Prediction-using-SMOTE'},
+{x:2200,y:110,col:'#ffe14d',form:'JUDGE MODULE',name:'theneed.ai (work in progress)',why:'To check whether AI answers can be trusted.',did:'Testing free models with live web search and a judge model.',res:'Working prototype, evaluation still to come.',url:'https://theneedai.lovable.app'},
+{x:3000,y:150,col:'#7dff7a',form:'INSIGHT MODULE',name:'AI adoption dashboard',why:'To practise turning business questions into Power BI visuals.',did:'Compared AI adoption and investment across countries, regions and sectors.',res:'Built on sample data.',url:G+'/PowerBI-AI-Dashboard'}];
+const plats=[[470,300,230],[900,310,160],[1100,240,170],[1320,230,200],[1750,300,160],[1960,230,150],[2130,160,200],[2520,300,200],[2750,250,150],[2920,200,200]];
+const $=i=>document.getElementById(i),ctx=$('c').getContext('2d'),keys={};
+let p,got,cam,paused,t=0;
+function reset(){p={x:60,y:300,vx:0,vy:0,ground:false,jumps:0,col:'#cfd6ff',form:'NO MODULE',face:1};got=new Set();cam=0;paused=false}
+function jump(){if(paused)return;const max=got.has(1)?2:1;if(p.ground||p.jumps<max){p.vy=-12.5;p.jumps=p.ground?1:p.jumps+1;p.ground=false}}
+function show(html,col){paused=true;for(const k in keys)keys[k]=0;$('box').style.borderColor=col;$('box').innerHTML=html;$('card').style.display='flex';$('box').querySelector('button').focus()}
+function close(){$('card').style.display='none';paused=false;document.activeElement.blur()}
+const proj=c=>`<h2 style="color:${c.col}">${c.name}</h2><p><b>Why:</b> ${c.why}</p><p><b>What:</b> ${c.did}</p><p><b>Result:</b> ${c.res}</p><p><a href="${c.url}" target="_blank" rel="noopener">Open project</a></p>`;
+const contact=`<p><a href="https://www.linkedin.com/in/dakshina-moorthy-ramesh-22651221a" target="_blank" rel="noopener">LinkedIn</a> · <a href="${G}" target="_blank" rel="noopener">GitHub</a> · dakshinamoorthyramesh13@gmail.com</p>`;
+function finish(){show(`<h2>Full access granted</h2><p><b>Dakshina Moorthy Ramesh</b>, Dublin. MSc Computing (AI and NLP). Looking for data analyst, data scientist and associate AI roles.</p>${contact}<button onclick="reset();close()">Play again</button>`,'#d9a93c')}
+$('skip').onclick=()=>show(cores.map(proj).join('<hr>')+contact+'<button onclick="close()">Back to game</button>','#d9a93c');
+window.next=()=>{close();if(got.size===cores.length)finish()};
+function step(){t++;if(paused)return;
+ p.vx=((keys.r?1:0)-(keys.l?1:0))*5.5;if(p.vx)p.face=Math.sign(p.vx);
+ p.x=Math.max(0,Math.min(3300,p.x+p.vx));const oy=p.y;p.vy+=.6;p.y+=p.vy;p.ground=false;
+ if(p.y>=360){p.y=360;p.vy=0;p.ground=true}
+ for(const[a,b,w]of plats)if(p.vy>0&&oy<=b&&p.y>=b&&p.x+14>a&&p.x-14<a+w){p.y=b;p.vy=0;p.ground=true}
+ cores.forEach((c,i)=>{if(!got.has(i)&&Math.abs(p.x-c.x)<34&&Math.abs(p.y-25-c.y)<48){got.add(i);p.col=c.col;p.form=c.form;show(`<p>ACCESS UNLOCKED: <b style="color:${c.col}">${c.form}</b></p>`+proj(c)+'<button onclick="next()">Continue</button>',c.col)}});
+ cam=Math.max(0,Math.min(2500,p.x-350))}
+function hex(x,y,r,c,line){ctx.beginPath();for(let k=0;k<6;k++)ctx.lineTo(x+r*Math.cos(k*Math.PI/3),y+r*Math.sin(k*Math.PI/3));ctx.closePath();if(line){ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke()}else{ctx.fillStyle=c;ctx.fill()}}
+function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function draw(){const g=ctx.createLinearGradient(0,0,0,420);g.addColorStop(0,'#020908');g.addColorStop(1,'#0f4a42');box(0,0,900,420,g);
+ for(let i=0;i<70;i++)box((i*137-cam*.1)%900<0?(i*137-cam*.1)%900+900:(i*137-cam*.1)%900,(i*i*37+i*11)%220,2,2,'#fff');
+ for(let k=1;k<4;k++)hex(720,95,18*k+Math.sin(t/20+k)*3,'#d9a93c',true);
+ for(let i=0;i<30;i++){const x=i*150-cam*.4,h=80+(i*67)%110;box(x,360-h,100,h,'#0a2b27');box(x+48,360-h-26,4,26,'#0a2b27');for(let y=372-h;y<350;y+=22)box(x+12,y,76,2,'#1d6b5e')}
+ ctx.save();ctx.translate(-cam,0);box(0,360,3400,60,'#040f0d');box(0,360,3400,4,'#d9a93c');
+ for(const[a,b,w]of plats){box(a,b,w,14,'#14433c');box(a,b,w,4,'#35e6ff')}
+ cores.forEach((c,i)=>{if(got.has(i))return;const y=c.y+Math.sin(t/15+i)*6;ctx.save();ctx.translate(c.x,y);ctx.rotate(t/30);ctx.shadowColor=c.col;ctx.shadowBlur=24;hex(0,0,17,c.col);hex(0,0,7,'#fff');ctx.restore()});
+ const run=p.vx&&p.ground?Math.sin(t/3)*6:0;ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.face,1);
+ box(-10,-14+Math.min(0,run),7,14,'#555a80');box(4,-14+Math.min(0,-run),7,14,'#555a80');box(-15,-40,30,27,p.col);box(-12,-60,26,19,p.col);box(-3,-55,17,8,'#05100f');box(8,-53,4,4,'#fff');box(-1,-67,3,7,p.col);box(-4,-72,9,6,'#fff');
+ if(got.has(1)){box(-27,-38,12,5,'#35e6ff');box(-31,-30,16,5,'#35e6ff')}ctx.restore();ctx.restore();
+ ctx.font='700 18px monospace';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText('KEYS '+got.size+'/4   '+p.form,16,30);
+ if(p.x<200){ctx.textAlign='center';ctx.fillText('Run right and jump to find the access keys →',450,70)}}
+const map={ArrowLeft:'l',ArrowRight:'r'};
+addEventListener('keydown',e=>{if(paused||e.target.tagName==='BUTTON'&&e.code==='Space')return;if(map[e.code]){keys[map[e.code]]=1;e.preventDefault()}if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)jump()}});
+addEventListener('keyup',e=>{if(map[e.code])keys[map[e.code]]=0});
+for(const k of['l','r']){const b=$(k);b.onpointerdown=()=>keys[k]=1;b.onpointerup=b.onpointerleave=b.onpointercancel=()=>keys[k]=0}
+$('j').onpointerdown=jump;
+reset();show('<h2 style="color:#d9a93c">ACCESS TERMINAL</h2><p>Welcome to Vault City. Four keys protect Moorthy\'s project files.</p><button onclick="close()">Enter the city</button>','#d9a93c');let last=0,acc=0;(function loop(ts=0){acc+=Math.min(100,ts-last);last=ts;while(acc>16.6){step();acc-=16.6}draw();requestAnimationFrame(loop)})();
+</script></body></html>

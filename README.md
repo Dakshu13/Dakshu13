@@ -79,6 +79,10 @@ MSc Computing (AI and NLP) graduate in Dublin who tests whether AI output can be
 
 ---
 
+🕹️ **[Play Vault City](https://dakshu13.github.io/Dakshu13/)**, a short game about my projects.
+
+---
+
 ### 🎓 Education and certification
 
 - **MSc Computing (AI and NLP), 2:1**, Dublin City University, 2025 to 2026, Academic Excellence Scholarship
