@@ -79,7 +79,7 @@ MSc Computing (AI and NLP) graduate in Dublin who tests whether AI output can be
 
 ---
 
-🕹️ **[Play Vault City](https://dakshu13.github.io/Dakshu13/)**, a short game about my projects.
+💬 **[Ask about me](https://dakshu13.github.io/Dakshu13/)**, a quick chat about my projects and experience.
 
 ---
 
