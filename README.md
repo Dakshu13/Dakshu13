@@ -96,7 +96,7 @@ MSc Computing (AI and NLP) graduate in Dublin who tests whether AI output can be
 - **Data analysis:** SQL (joins, CTEs, window functions, data validation), Python (Pandas, NumPy, Matplotlib, Seaborn), Excel, statistical testing
 - **Reporting:** Power BI (dashboards, table relationships, developing DAX), PowerPoint
 - **AI and machine learning:** scikit-learn, NLP, LLM evaluation, RAG, prompt engineering
-- **Cloud and collaboration:** Azure Databricks, Microsoft 365, SharePoint, Git, PowerShell, Bash
+- **Cloud and collaboration:** Microsoft 365, SharePoint, Git, PowerShell, Bash
 
 ---
 
