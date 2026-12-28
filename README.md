@@ -55,7 +55,7 @@ Two Llama models answer from the same live web results and a third model judges 
 <td width="50%" valign="top">
 
 **Flight delay prediction**
-1.6M+ flight records, class imbalance handled with SMOTE, judged on ROC AUC instead of accuracy. Best model XGBoost at 0.641, reported honestly.
+1.6M+ flight records, class imbalance handled with SMOTE, judged on ROC AUC instead of accuracy. Best model XGBoost at 0.640, reported honestly.
 
 `Python` `XGBoost` `SMOTE` `Scikit learn`
 
