@@ -37,6 +37,7 @@ MSc Computing (AI and NLP) graduate in Dublin who tests whether AI output can be
 **theneed.ai** (working prototype, [live demo](https://theneedai.lovable.app))
 - **Why:** to check whether AI answers can be trusted.
 - **What it does:** three Claude models answer from the same live search results, a claim is kept only if its quote appears in the cited source, and a separate judge call picks the strongest answer.
+- **Claim badges:** a second check reads each claim against its quote and labels it ✅ Supported, 🟡 Partly supported or ❌ Not supported.
 - **How I built it:** with Lovable and AI coding tools.
 - **Still to do:** compare its judgements with human ratings.
 
